@@ -46,6 +46,7 @@ relational tables to maintain data integrity.
 - Prevent duplicate completion updates
 - Delete selected assignments with confirmation
 - Automatically refresh the dashboard after changes
+- Edit existing assignments
 
 ### Database
 - Store courses and assignments in MySQL
@@ -97,19 +98,50 @@ courses.course_id and helps maintain referential integrity.
 ## How to Run
 
 ### Prerequisites
-- Java JDK
+
+- Java JDK 26
 - MySQL Server
-- IntelliJ IDEA
-- Maven
+- IntelliJ IDEA (Community or Ultimate)
+- Apache Maven
+
+### Project Dependencies
+
+The following dependencies are automatically
+downloaded by Maven:
+
+- JavaFX Controls 26
+- MySQL Connector/J 9.5.0
+- JavaFX Maven Plugin 0.0.8
 
 ### Database Setup
+
 1. Clone or download this repository.
 2. Start MySQL Server.
-3. Create a MySQL database named `student_assignment_tracker`.
-4. Run `migrations/V1_create_initial_tables.sql` to create
-   the database tables.
-5. Configure the `DB_USER` and `DB_PASSWORD` environment
-   variables with your MySQL credentials.
+3. Create a MySQL database named
+   `student_assignment_tracker`.
+4. Select the database and run
+   `migrations/V1_create_initial_tables.sql`
+   to create the required tables.
+5. Configure the following environment variables
+   using your own MySQL credentials:
+
+   - `DB_USER` — Your MySQL username.
+   - `DB_PASSWORD` — Your MySQL password.
+
+### Configuring Environment Variables in IntelliJ
+
+1. Open the project in IntelliJ IDEA.
+2. Select Run > Edit Configurations.
+3. Select the application run configuration.
+4. Locate the Environment variables field.
+5. Add DB_USER and DB_PASSWORD with your
+   MySQL credentials.
+6. Click Apply, then OK.
+7. Repeat for both the console application
+   and JavaFX dashboard configurations.
+
+Database credentials are not stored in the
+repository for security purposes.
 
 ### Running the Console Application
 1. Open the project in IntelliJ IDEA.
@@ -118,12 +150,27 @@ courses.course_id and helps maintain referential integrity.
 4. Use the console menu to manage assignments.
 
 ### Running the JavaFX Dashboard
-1. Open the same project in IntelliJ IDEA.
-2. Ensure the database is running and the environment
-   variables are configured.
-3. Run the `Student Assignment Dashboard` configuration.
-4. Use the graphical interface to view, add, complete,
-   and delete assignments.
+
+1. Open the project in IntelliJ IDEA.
+2. Allow Maven to download the required dependencies.
+3. Ensure MySQL Server is running.
+4. Open Run > Edit Configurations.
+5. Create a new Maven run configuration.
+6. Name it Student Assignment Dashboard.
+7. Set the working directory to the project root.
+8. Enter `javafx:run` in the Run field.
+9. Configure the DB_USER and DB_PASSWORD
+   environment variables.
+10. Click Apply, then OK.
+11. Run the Student Assignment Dashboard configuration.
+
+Alternatively, if Maven is installed and the database
+environment variables are configured in your terminal,
+run the following command from the project directory:
+
+```bash
+mvn javafx:run
+```
 
 Both interfaces connect to the same MySQL database.
 
@@ -164,8 +211,10 @@ Implemented and tested:
 - Input validation
 - Automatic dashboard updates
 
-The project is undergoing final documentation and
-submission review.
+The Student Assignment Tracker is complete.
+Both the console application and JavaFX dashboard
+have been tested successfully with the MySQL database.
+The project is ready for final submission.
 
 
 ### Multiple Course Support (week 10)
